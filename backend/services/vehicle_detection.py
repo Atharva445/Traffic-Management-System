@@ -8,7 +8,9 @@ video_sources = {
     "lane1": "videos/lane10.mp4",
     "lane2": "videos/lane11.mp4",
     "lane3": "videos/lane12.mp4",
-    "lane4": "videos/lane7.mp4"
+    "lane4": "videos/lane7.mp4",
+    "lane5": "videos/emergency.mp4",
+    
 }
 
 VEHICLE_CLASSES = [2,3,5,7]

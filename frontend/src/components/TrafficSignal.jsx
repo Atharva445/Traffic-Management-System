@@ -1,11 +1,13 @@
 export default function TrafficSignal({ signal }) {
 
-  const color =
-    signal === "GREEN"
-      ? "green"
-      : signal === "RED"
-      ? "red"
-      : "yellow";
+  let color = "red";
+
+  if (signal === "GREEN") {
+    color = "green";
+  } 
+  else if (signal === "YELLOW") {
+    color = "yellow";
+  }
 
   return (
     <div
@@ -14,7 +16,8 @@ export default function TrafficSignal({ signal }) {
         height: "30px",
         borderRadius: "50%",
         backgroundColor: color,
-        marginTop: "10px"
+        marginTop: "10px",
+        transition: "background-color 0.5s ease"
       }}
     />
   );

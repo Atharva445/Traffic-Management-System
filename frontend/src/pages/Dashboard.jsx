@@ -1,36 +1,59 @@
-import useTrafficData from "../hooks/useTrafficData";
+import { useEffect, useState } from "react";
 import TrafficCamera from "../components/TrafficCamera";
 import LaneCard from "../components/LaneCard";
+import axios from "axios";
 
 export default function Dashboard() {
 
-  const data = useTrafficData();
+  const [trafficData, setTrafficData] = useState({});
 
-  const lanes = ["lane1", "lane2", "lane3", "lane4"];
+  const lanes = ["lane1","lane2","lane3","lane4"];
+
+  if (trafficData?.emergency_active) {
+    lanes.push("lane5");
+  }
+  useEffect(() => {
+
+    const fetchData = async () => {
+
+      const res = await axios.get("http://localhost:5000/api/traffic/data");
+      setTrafficData(res.data);
+
+    };
+
+    fetchData();
+
+    const interval = setInterval(fetchData, 2000);
+
+    return () => clearInterval(interval);
+
+  }, []);
 
   return (
-    <div style={{ padding: "20px" }}>
 
-      <h1>Smart Traffic Management System</h1>
+    <div style={{
+      display:"grid",
+      gridTemplateColumns:"1fr 1fr",
+      gap:"20px"
+    }}>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "20px"
-        }}
-      >
-        {lanes.map((lane) => (
-          <div key={lane}>
+      {lanes.map((lane) => (
 
-            <TrafficCamera lane={lane} />
+        <div key={lane}>
 
-            <LaneCard lane={lane} data={data?.[lane]} />
+          <TrafficCamera lane={lane} />
 
-          </div>
-        ))}
-      </div>
+          <LaneCard
+            lane={lane === "lane5" ? "Emergency Lane" : lane}
+            data={trafficData[lane]}
+          />
+
+        </div>
+
+      ))}
 
     </div>
+
   );
+
 }

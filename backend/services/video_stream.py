@@ -20,7 +20,8 @@ lane_vehicle_counts = {
     "lane1": 0,
     "lane2": 0,
     "lane3": 0,
-    "lane4": 0
+    "lane4": 0,
+    "lane5" : 0
 }
 
 
